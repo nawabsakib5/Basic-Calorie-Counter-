@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Food Item</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f9; text-align: center; }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 400px;
+            margin: 40px auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        a { text-decoration: none; color: #4CAF50; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>{{ item.name }}</h2>
+        <p><strong>Calories:</strong> {{ item.calories }}</p>
+        <a href="{% url 'home' %}">⬅ Back</a>
+    </div>
+</body>
+</html>

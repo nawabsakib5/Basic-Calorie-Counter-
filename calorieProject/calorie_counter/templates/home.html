@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calorie Counter</title>
+    <style>
+        /* ===== Base Page ===== */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #d9f4e4, #a6e3d2);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        /* ===== Main Card ===== */
+        .container {
+            background: white;
+            max-width: 600px;
+            width: 90%;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            text-align: center;
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        /* ===== Form ===== */
+        form p {
+            margin: 10px 0;
+            text-align: left;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 95%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #4caf50;
+            box-shadow: 0 0 6px rgba(76, 175, 80, 0.3);
+        }
+
+        button {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background 0.3s ease-in-out;
+        }
+
+        button:hover {
+            background-color: #388e3c;
+        }
+
+        /* ===== Table ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f8f8f8;
+            font-weight: bold;
+        }
+
+        tr:hover td {
+            background: #f9fff4;
+        }
+
+        /* ===== Action Buttons ===== */
+        .action-btn {
+            padding: 4px 8px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            margin: 0 3px;
+            transition: 0.2s;
+        }
+
+        .view-btn {
+            background: #2196F3;
+            color: white;
+        }
+
+        .view-btn:hover {
+            background: #0b7dda;
+        }
+
+        .edit-btn {
+            background: #FFC107;
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background: #d39e00;
+        }
+
+        .delete-btn {
+            background: #F44336;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: #c62828;
+        }
+
+        /* ===== Total Calories ===== */
+        .total {
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 18px;
+            color: #2e7d32;
+        }
+
+        /* ===== Empty Message ===== */
+        .empty-message {
+            text-align: center;
+            color: #777;
+            margin-top: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍎 Calorie Counter</h1>
+
+        <!-- Add Food Form -->
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">➕ Add Food</button>
+        </form>
+
+        <!-- Food Table -->
+        {% if items %}
+            <table>
+                <tr>
+                    <th>Food</th>
+                    <th>Calories</th>
+                    <th>Actions</th>
+                </tr>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.calories }}</td>
+                    <td>
+                        <a class="action-btn view-btn" href="{% url 'view_item' item.id %}">View</a>
+                        <a class="action-btn edit-btn" href="{% url 'edit_item' item.id %}">Edit</a>
+                        <a class="action-btn delete-btn" href="{% url 'delete_item' item.id %}">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+            <p class="total">Total Calories: {{ total_calories }}</p>
+        {% else %}
+            <p class="empty-message">No food items added yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
